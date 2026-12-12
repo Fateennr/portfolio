@@ -1,12 +1,16 @@
 ---
 layout: default
-title: "Can LLMs reason out human interpretted concepts mathematically?"
+title: "Can LLMs reason out human interpreted concepts mathematically?"
 subtitle: "My first writeup attempt. In this experiment I tried to apply a interpretability technique to figure out the human understandable concept ( like hate, love, or even hunger etc.) to steer the LLM's next response"
 ---
 
-# Steering GPT-2 toward animals without training
+# Can LLMs reason out human interpretted concepts mathematically?
  
-"I started shivering when I realised I was gonna win this." We read excitement in that instantly. Can we find where a language model holds a concept, and push on it? I started with a concrete one, animals, on GPT-2 small (12 layers, 768 hidden dimensions).
+"I started shivering when I realised I was gonna win this." We read excitement in that instantly. "That person had money but did not bother to give anything to the needy." Cruelty? Selfishness? Indifference? "The results just got published. I did get GPA-5!" Happiness? 
+
+Humans can often identify the mood, tone, and underlying sentiment of a sentence almost immediately. We develop this ability through years of experience, social interactions, and exposure to different situations.  
+  
+But how does an LLM distinguish kindness from cruelty, happiness from sadness, or excitement from neutrality? More importantly, can we identify how these *Concepts* are represented inside an LLM and deliberately influence them? My smol project tries to somewhat answer this question. I started with a concrete one, animals, on GPT-2 small (12 layers, 768 hidden dimensions).
  
 The method is activation steering, inspired by [Contrastive Activation Addition](https://arxiv.org/abs/2312.06681) (Rimsky et al., ACL 2024).
  
@@ -46,11 +50,11 @@ This is a simplified, CAA-style difference of means. The original paper builds i
  
 ## Data and sanity check
  
-I wrote 20 animal sentences and 20 neutral ones with loosely similar structure, such as "The dog barked loudly at the mailman" and "The mailman handed over a stack of letters".
+I wrote *20 animal sentences* and *20 neutral ones* with loosely similar structure, such as "The dog barked loudly at the mailman" and "The mailman handed over a stack of letters".
  
 Before steering, I checked whether the direction separates sentences it was not built from. Each activation is centred on the midpoint of the two means and projected onto the unit vector of s.
  
-<!-- ![Projection of 10 held-out sentences onto s](images/heldout.png) -->
+<!-- ![Projection of 10 held-out sentences onto s]() -->
  
 Ten sentences are too few for a firm accuracy claim. Treat this as a sanity check, not an evaluation.
  
@@ -62,13 +66,14 @@ Steering moved both the next-token probabilities and the generated text toward a
  
 I summed the probability of 47 single-token animal words on six unrelated prompts. It rose on all six. The absolute values stay under 1%, so the most likely next tokens are still ordinary words like "a" and "the".
  
-<!-- ![Next-token animal probability before and after steering](images/next-token.png)
-  -->
+![Next-token animal probability before and after steering](/portfolio/assets/heldout.png)
+
+
 ### Steering strength
  
 Animal probability climbs steadily with positive λ, while random vectors of the same norm (mean of five) stay nearly flat. Negative λ has little room to show an effect because the baseline is already close to zero.
  
-<!-- ![Animal probability against steering strength](images/strength-sweep.png) -->
+ ![Animal probability against steering strength](/portfolio/assets/strength-sweep.png)
  
 ### Generated text
  
@@ -102,6 +107,18 @@ This shows that the direction causally pushes GPT-2 toward animal words. It does
 - **Controls:** random vectors only; another concept's vector would be a harder test.
 - **Scale:** one small model and one concept.
  
-Next I want to scale the layer sweep by activation norm, measure fluency, and try kindness, cruelty, happiness and sadness. Do their directions overlap, and can they be combined?
- 
-[Notebook on Colab](https://colab.research.google.com/drive/1vp1onF36AfXYgsQHmNhX_S85HGw0bY6C?usp=sharing). Feedback and collaborators are welcome.
+Does the result represent "Animalness" itself, or does it capture correlated features such as nouns, sentence structure, or particular vocabulary?  
+  
+Can we identify more abstract human concepts, such as kindness, cruelty, excitement, sadness, or even something as subjective as poshness?  
+  
+These are the questions I would love to explore next. I would like to extend it beyond concrete categories like "Animalness" and investigate how more abstract human concepts might be represented in activation space.  
+  
+I am particularly interested in exploring whether concepts such as kindness, cruelty, happiness, and sadness can be distinguished, whether their representations overlap, and whether we can combine different steering directions to influence the model's behaviour in more nuanced ways.  
+  
+There is also plenty of room to improve the current experiment: larger datasets, better-controlled examples, more robust evaluation, and testing across different models.  
+
+The notebook containing my implementation and experiments is available here:  
+
+[Notebook on Colab](https://colab.research.google.com/drive/1vp1onF36AfXYgsQHmNhX_S85HGw0bY6C?usp=sharing). 
+
+Feedback, criticism, questions and suggestions are very welcome! You can also mail me at *fatinnurrafi@gmail.com*.
