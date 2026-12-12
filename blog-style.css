@@ -12,7 +12,7 @@
 
     .wrap {
       width: 100%;
-      padding: 0 10%;
+      padding: 10px 10%;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -40,6 +40,36 @@
     main { flex: 1; padding-top: 48px; padding-bottom: 48px; }
 
     h1 { font-size: 1.5rem; font-weight: 700; margin-bottom: 20px; }
+
+    .bulletin {
+      margin-bottom: 36px;
+      padding: 20px 22px;
+      border: 1px solid #262626;
+      border-radius: 8px;
+      background: #101010;
+    }
+
+    .bulletin h1 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: #ededed;
+    }
+
+    .bulletin p {
+      color: #aaa;
+    }
+
+    .bulletin .portfolio-link {
+      color: #ededed;
+      text-decoration: underline;
+      text-decoration-color: #777;
+      text-underline-offset: 4px;
+    }
+
+    .bulletin .portfolio-link:hover {
+      color: #3ea9b8;
+      text-decoration-color: #3ea9b8;
+    }
 
     article {
       max-width: 720px;
